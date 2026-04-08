@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.cursor/
+.vscode/
+
+# Laravel
+laravel/vendor/
+laravel/node_modules/
+laravel/.env
+laravel/storage/*.key
+laravel/storage/logs/*.log
+laravel/public/build/
+laravel/bootstrap/cache/*.php
+
+# DB (必要なら)
+laravel/database/*.sqlite
