@@ -19,6 +19,7 @@ Route::get('/dashboard', function () {
 
 // 商品一覧・詳細（未ログインも閲覧可）
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products/search', [ProductController::class, 'search'])->name('products.search');
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 
 // お問い合わせ（ゲスト可）

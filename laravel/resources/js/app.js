@@ -1,4 +1,5 @@
 import './bootstrap';
+import './product-list-search';
 
 import Alpine from 'alpinejs';
 
