@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Like;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -28,6 +29,35 @@ class ProductController extends Controller
 
         return view('products.index', [
             'products' => $products,
+        ]);
+    }
+
+    /**
+     * 商品一覧検索（非同期用 JSON）。条件・並びは index と同一。
+     */
+    public function search(Request $request): JsonResponse
+    {
+        $product_name = $request->query('product_name');
+        $min_price = $request->query('min_price');
+        $max_price = $request->query('max_price');
+        $products = Product::getIndexProducts(
+            auth()->id(),
+            $product_name,
+            $min_price !== null && $min_price !== '' ? (int) $min_price : null,
+            $max_price !== null && $max_price !== '' ? (int) $max_price : null
+        );
+
+        return response()->json([
+            'products' => $products->map(static function (Product $p) {
+                return [
+                    'id' => $p->id,
+                    'product_name' => $p->product_name,
+                    'description' => $p->description,
+                    'price_formatted' => number_format($p->price),
+                    'img_url' => $p->img_path ? asset('storage/'.$p->img_path) : null,
+                    'detail_url' => route('products.show', $p->id),
+                ];
+            })->values(),
         ]);
     }
 

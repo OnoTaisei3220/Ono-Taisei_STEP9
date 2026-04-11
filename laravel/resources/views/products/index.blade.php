@@ -5,7 +5,10 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
                 <div class="ec-product-list__head">
                     <h1 class="ec-product-list__title">商品一覧</h1>
-                    <form method="GET" action="{{ route('products.index') }}" class="ec-product-list__search product-list__search">
+                    <form id="product-search-form" method="GET" action="{{ route('products.index') }}"
+                          class="ec-product-list__search product-list__search"
+                          data-search-url="{{ route('products.search') }}"
+                          data-list-url="{{ url('/products') }}">
                         <div>
                             <label for="productName" class="sr-only">商品名を入力</label>
                             <input type="text" id="productName" name="product_name" value="{{ request('product_name') }}"
@@ -40,7 +43,7 @@
                             <th></th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="product-list-tbody">
                         @forelse($products as $product)
                             <tr>
                                 <td>{{ $product->id }}</td>
